@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import { SITE } from '../data/site';
 import { webpSrcset, webpUrl } from '../lib/images';
 
@@ -103,19 +104,6 @@ const jsonLd = {
     <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-
-    <!-- Google Analytics 4 -->
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}`}></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
-
     <!-- Data Berstruktur: Pantai & Tarikan Pelancongan -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {extraJsonLd.map((node) => (
@@ -123,6 +111,7 @@ const jsonLd = {
     ))}
   </head>
   <body>
+    <AnalyticsConsent lang={lang} />
     <slot />
   </body>
 </html>

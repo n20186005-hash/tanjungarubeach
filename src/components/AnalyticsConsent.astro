@@ -1,0 +1,142 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const bilingual = Astro.url.pathname.replace(/\/$/, '') === '/privacy';
+const home = Astro.url.pathname === '/';
+const malay = lang === 'ms';
+const title = malay ? 'Kuki analitik' : 'Analytics cookies';
+---
+
+<section
+  id="analytics-consent"
+  data-measurement-id={SITE.ga4Id}
+  aria-labelledby="analytics-consent-title"
+  class:list={['border-b border-sand-300 bg-sand-100 text-ocean-950', home && 'mt-16']}
+  hidden
+>
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <div class="max-w-xl text-sm">
+      <h2 id="analytics-consent-title" class="font-bold">
+        {title}{bilingual && <> / <span lang="en">Analytics cookies</span></>}
+      </h2>
+      {malay && <p>Benarkan Google Analytics untuk membantu kami memahami penggunaan panduan ini.</p>}
+      {(!malay || bilingual) && <p lang="en">Allow Google Analytics to help us understand how people use this guide.</p>}
+      {!bilingual && (
+        <a class="underline underline-offset-2" href={malay ? '/privacy/' : '/privacy/#english'}>
+          {malay ? 'Maklumat privasi' : 'Privacy information'}
+        </a>
+      )}
+    </div>
+    <div class="flex flex-wrap gap-2 text-sm font-semibold">
+      <button type="button" data-analytics-deny class="min-h-[44px] rounded-lg border border-ocean-800 px-3 py-2">
+        {malay ? 'Tolak' : 'Decline'}{bilingual && <> / <span lang="en">Decline</span></>}
+      </button>
+      <button type="button" data-analytics-allow class="min-h-[44px] rounded-lg border border-ocean-800 px-3 py-2">
+        {malay ? 'Benarkan' : 'Allow'}{bilingual && <> / <span lang="en">Allow</span></>}
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('#analytics-consent');
+  const measurementId = panel?.dataset.measurementId;
+  const deny = panel?.querySelector<HTMLButtonElement>('[data-analytics-deny]');
+  const allow = panel?.querySelector<HTMLButtonElement>('[data-analytics-allow]');
+  const preferenceKey = 'tanjung-aru-analytics-consent';
+  const analyticsWindow = window as Window & { dataLayer?: unknown[] };
+
+  function readPreference() {
+    try {
+      return localStorage.getItem(preferenceKey);
+    } catch {
+      return null;
+    }
+  }
+
+  if (panel && measurementId && deny && allow) {
+    const consentPanel = panel;
+    const id = measurementId;
+    const disableKey = `ga-disable-${id}`;
+    let tag: HTMLScriptElement | undefined;
+    let settingsButton: HTMLButtonElement | undefined;
+
+    function applyPreference(preference: string | null, reloadOnRevocation = true) {
+      Reflect.set(window, disableKey, preference !== 'granted');
+      consentPanel.hidden = preference === 'granted' || preference === 'denied';
+
+      if (preference !== 'granted') {
+        // Reload after revocation to unload the tag and its event listeners.
+        if (tag && reloadOnRevocation) location.reload();
+        return;
+      }
+      if (tag) return;
+
+      const dataLayer = analyticsWindow.dataLayer ??= [];
+      function gtag(..._parameters: unknown[]) {
+        dataLayer.push(arguments);
+      }
+      const denied = {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      };
+      gtag('consent', 'default', denied);
+      gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
+      gtag('js', new Date());
+      gtag('config', id, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_domain: location.hostname,
+      });
+
+      tag = document.createElement('script');
+      tag.async = true;
+      tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+      document.head.append(tag);
+    }
+
+    function savePreference(preference: 'granted' | 'denied') {
+      let saved = false;
+      try {
+        localStorage.setItem(preferenceKey, preference);
+        saved = true;
+      } catch {
+        // The visitor's decision still applies to the current page.
+      }
+      if (preference === 'denied') {
+        for (const name of ['_ga', `_ga_${id.slice(2)}`]) {
+          const expired = `${name}=; Max-Age=0; Path=/`;
+          document.cookie = expired;
+          document.cookie = `${expired}; Domain=${location.hostname}`;
+        }
+      }
+      applyPreference(preference, saved);
+      settingsButton?.focus();
+    }
+
+    allow.addEventListener('click', () => savePreference('granted'));
+    deny.addEventListener('click', () => savePreference('denied'));
+    document.querySelectorAll<HTMLButtonElement>('[data-analytics-settings]').forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        settingsButton = button;
+        panel.hidden = false;
+        deny.focus();
+      });
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === preferenceKey || event.key === null) applyPreference(readPreference());
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) applyPreference(readPreference());
+    });
+    applyPreference(readPreference());
+  }
+</script>

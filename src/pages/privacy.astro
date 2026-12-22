@@ -19,10 +19,14 @@ const viatorPrivacy = 'https://www.viator.com/en-MY/support/privacyPolicy';
     <div class="mt-6 space-y-3 leading-relaxed text-ocean-900">
       <h2 class="text-lg font-bold">Analitik dan peta</h2>
       <p>
-        Laman ini menggunakan Google Analytics 4 (GA4) untuk mengukur lawatan dan penggunaan halaman. Google boleh
-        menerima maklumat seperti URL halaman dan alamat IP serta menggunakan kuki untuk analitik. Peta Google yang
+        Laman ini memuatkan Google Analytics 4 (GA4) untuk mengukur lawatan dan penggunaan halaman selepas anda
+        membenarkannya. Google boleh menerima maklumat seperti URL halaman dan alamat IP serta menggunakan kuki
+        untuk analitik. Pilihan analitik disimpan dalam pelayar ini. Peta Google yang
         terbenam di halaman utama juga membuat sambungan ke Google apabila peta dimuatkan.
       </p>
+      <button type="button" data-analytics-settings hidden class="font-semibold text-ocean-800 underline underline-offset-2">
+        Ubah pilihan analitik
+      </button>
       <p>
         Lihat <a href={googleData} class="underline underline-offset-2">cara Google menggunakan data</a> dan
         <a href={analyticsOptOut} class="underline underline-offset-2">alat penyahaktifan Google Analytics</a>.
@@ -43,10 +47,14 @@ const viatorPrivacy = 'https://www.viator.com/en-MY/support/privacyPolicy';
       <div class="mt-4 space-y-3 leading-relaxed text-ocean-900">
         <h3 class="text-lg font-bold">Analytics and maps</h3>
         <p>
-          This site uses Google Analytics 4 (GA4) to measure visits and page use. Google may receive information
-          such as the page URL and IP address and may use cookies for analytics. The Google Maps embed on the
-          home page also connects to Google when the map loads.
+          This site loads Google Analytics 4 (GA4) to measure visits and page use after you allow it.
+          Google may receive information such as the page URL and IP address and may use cookies for analytics.
+          This browser stores your analytics choice. The Google Maps embed on the home page also connects to
+          Google when the map loads.
         </p>
+        <button type="button" data-analytics-settings hidden class="font-semibold text-ocean-800 underline underline-offset-2">
+          Change analytics preferences
+        </button>
         <p>
           See <a href={googleData} class="underline underline-offset-2">how Google uses data</a> and the
           <a href={analyticsOptOut} class="underline underline-offset-2">Google Analytics opt-out tool</a>.
