@@ -36,6 +36,11 @@ export const SITE = {
   galleryCount: 16,
 } as const;
 
+export const METMALAYSIA = {
+  kotaKinabalu: 'https://www.met.gov.my/forecast/weather/district/Ds554/',
+  westernSabah: 'https://www.met.gov.my/forecast/marine/waters/Co503/',
+} as const;
+
 // Pautan rujukan rasmi — meningkatkan kredibiliti (E-E-A-T) dan memberi laluan semakan kepada pengunjung.
 export const OFFICIAL_LINKS = [
   {

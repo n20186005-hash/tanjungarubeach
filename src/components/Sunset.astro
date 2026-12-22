@@ -1,4 +1,6 @@
 ---
+import SunsetEfoil from './SunsetEfoil.astro';
+import { METMALAYSIA } from '../data/site';
 
 const viewpoints = [
   {
@@ -113,5 +115,11 @@ const timeline = [
         <strong class="text-sunset-300">Petua:</strong> waktu matahari terbenam di Kota Kinabalu berubah sepanjang tahun. Semak ramalan cuaca sebelum berkunjung — langit mendung boleh menutup pemandangan senja.
       </p>
     </div>
+    <ul aria-label="Ramalan rasmi METMalaysia" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white">
+      <li><a class="underline underline-offset-2" href={METMALAYSIA.kotaKinabalu}>Ramalan cuaca Kota Kinabalu (METMalaysia)</a></li>
+      <li><a class="underline underline-offset-2" href={METMALAYSIA.westernSabah}>Ramalan perairan barat Sabah dan Labuan</a></li>
+    </ul>
+
+    <SunsetEfoil lang="ms" />
   </div>
 </section>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const googleData = 'https://policies.google.com/technologies/partner-sites';
+const analyticsOptOut = 'https://tools.google.com/dlpage/gaoptout';
+const viatorPrivacy = 'https://www.viator.com/en-MY/support/privacyPolicy';
+---
+
+<BaseLayout
+  title="Privasi dan pautan afiliasi | Pantai Tanjung Aru"
+  description="Maklumat tentang Google Analytics, peta terbenam dan pautan tempahan Viator di panduan Pantai Tanjung Aru."
+>
+  <main class="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+    <nav aria-label="Navigasi halaman" class="flex flex-wrap gap-4 text-sm font-semibold text-ocean-800">
+      <a href="/" class="underline underline-offset-2">Kembali ke panduan utama</a>
+      <a href="#english" lang="en" class="underline underline-offset-2">Read in English</a>
+    </nav>
+    <h1 class="mt-6 font-display text-3xl font-extrabold">Privasi dan pautan afiliasi</h1>
+    <div class="mt-6 space-y-3 leading-relaxed text-ocean-900">
+      <h2 class="text-lg font-bold">Analitik dan peta</h2>
+      <p>
+        Laman ini menggunakan Google Analytics 4 (GA4) untuk mengukur lawatan dan penggunaan halaman. Google boleh
+        menerima maklumat seperti URL halaman dan alamat IP serta menggunakan kuki untuk analitik. Peta Google yang
+        terbenam di halaman utama juga membuat sambungan ke Google apabila peta dimuatkan.
+      </p>
+      <p>
+        Lihat <a href={googleData} class="underline underline-offset-2">cara Google menggunakan data</a> dan
+        <a href={analyticsOptOut} class="underline underline-offset-2">alat penyahaktifan Google Analytics</a>.
+        Anda juga boleh mengurus kuki dalam tetapan pelayar.
+      </p>
+      <h2 class="pt-3 text-lg font-bold">Pautan Viator</h2>
+      <p>
+        Pautan afiliasi membawa anda ke laman Viator dan mengandungi pengecam rujukan. Viator boleh menggunakan
+        kuki untuk mengaitkan tempahan dengan rujukan itu. Laman ini mungkin menerima komisen daripada tempahan
+        yang layak. Viator mengurus tempahan dan bayaran secara berasingan. Butiran tempahan dan bayaran
+        dimasukkan di Viator. Lihat
+        <a href={viatorPrivacy} class="underline underline-offset-2">kenyataan privasi dan kuki Viator</a>.
+      </p>
+    </div>
+
+    <section id="english" lang="en" class="mt-10 border-t border-sand-200 pt-8">
+      <h2 class="font-display text-2xl font-extrabold">Privacy and affiliate links</h2>
+      <div class="mt-4 space-y-3 leading-relaxed text-ocean-900">
+        <h3 class="text-lg font-bold">Analytics and maps</h3>
+        <p>
+          This site uses Google Analytics 4 (GA4) to measure visits and page use. Google may receive information
+          such as the page URL and IP address and may use cookies for analytics. The Google Maps embed on the
+          home page also connects to Google when the map loads.
+        </p>
+        <p>
+          See <a href={googleData} class="underline underline-offset-2">how Google uses data</a> and the
+          <a href={analyticsOptOut} class="underline underline-offset-2">Google Analytics opt-out tool</a>.
+          You can also manage cookies in your browser settings.
+        </p>
+        <h3 class="pt-3 text-lg font-bold">Viator links</h3>
+        <p>
+          Affiliate links take you to Viator and include a referral identifier. Viator may use cookies to
+          attribute a booking to that referral. This site may earn a commission from qualifying bookings.
+          Viator handles bookings and payments separately. You enter booking and payment details on Viator.
+          See <a href={viatorPrivacy} class="underline underline-offset-2">Viator’s Privacy and Cookies Statement</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

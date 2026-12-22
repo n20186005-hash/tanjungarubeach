@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../data/site';
+import SunsetEfoil from './SunsetEfoil.astro';
+import { METMALAYSIA, SITE } from '../data/site';
 import { getTopic, TOPIC_URL, MODULE_LABELS, type Topic } from '../data/topics';
 
 interface Props {
@@ -50,6 +51,8 @@ const faqPage = {
 const extraJsonLd = [webPage, breadcrumb, faqPage];
 
 const relatedTopics = topic.related.map((slug) => getTopic(slug)).filter(Boolean) as Topic[];
+const isSunsetWeatherGuide = topic.slug === 'tanjung-aru-sunset-times-weather';
+const showSunsetEfoil = isSunsetWeatherGuide || topic.slug === 'tanjung-aru-beach-activities';
 ---
 
 <BaseLayout
@@ -85,6 +88,14 @@ const relatedTopics = topic.related.map((slug) => getTopic(slug)).filter(Boolean
         </section>
       ))
     }
+
+    {isSunsetWeatherGuide && (
+      <ul aria-label="Official METMalaysia forecasts" class="mt-4 space-y-2 text-sm text-ocean-900">
+        <li><a class="underline underline-offset-2" href={METMALAYSIA.kotaKinabalu}>Kota Kinabalu weather forecast (METMalaysia)</a></li>
+        <li><a class="underline underline-offset-2" href={METMALAYSIA.westernSabah}>Western Sabah and Labuan marine forecast</a></li>
+      </ul>
+    )}
+    {showSunsetEfoil && <SunsetEfoil lang="en" />}
 
     {
       topic.faq.length > 0 && (
@@ -145,6 +156,7 @@ const relatedTopics = topic.related.map((slug) => getTopic(slug)).filter(Boolean
         Facts such as prices and opening times can change; verify with the venue or local authority
         before you travel.
       </p>
+      <p class="mt-2"><a href="/privacy/#english" class="text-ocean-800 underline underline-offset-2">Privacy and affiliate links</a></p>
     </div>
   </footer>
 </BaseLayout>
